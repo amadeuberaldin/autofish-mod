@@ -9,6 +9,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.phys.EntityHitResult;
 
 public final class AutoAttackController {
@@ -53,7 +54,8 @@ public final class AutoAttackController {
         }
 
         return stack.typeHolder().is(ItemTags.SWORDS)
-                || stack.typeHolder().is(ItemTags.AXES);
+                || stack.typeHolder().is(ItemTags.AXES)
+                || stack.getItem() instanceof MaceItem;
     }
 
     public static boolean hasValidTarget(Minecraft client) {
@@ -86,6 +88,8 @@ public final class AutoAttackController {
 
         if (!hasValidWeapon(client)) return;
 
+        if (!canAttackWithCurrentWeapon(client)) return;
+
         if (!hasValidTarget(client)) return;
 
         if (client.player.getAttackStrengthScale(0.0F) < 1.0F) {
@@ -93,6 +97,18 @@ public final class AutoAttackController {
         }
 
         executeAttack(client);
+    }
+
+    private static boolean canAttackWithCurrentWeapon(Minecraft client) {
+        ItemStack stack = client.player.getMainHandItem();
+
+        if (!(stack.getItem() instanceof MaceItem)) {
+            return true;
+        }
+
+        return MaceItem.canSmashAttack(client.player)
+                && !client.player.onGround()
+                && client.player.getDeltaMovement().y < 0.0;
     }
 
     private static void executeAttack(Minecraft client) {
