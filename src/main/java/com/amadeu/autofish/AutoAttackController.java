@@ -3,6 +3,7 @@ package com.amadeu.autofish;
 import com.amadeu.autofish.mixin.MinecraftInvoker;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Mob;
@@ -91,6 +92,25 @@ public final class AutoAttackController {
             return;
         }
 
-        ((MinecraftInvoker) client).autofish$invokeStartAttack();
+        executeAttack(client);
+    }
+
+    private static void executeAttack(Minecraft client) {
+        MinecraftInvoker invoker = (MinecraftInvoker) client;
+
+        if (client.gui.screen() == null
+                || client.gui.screen().getClass() != ChatScreen.class) {
+            invoker.autofish$invokeStartAttack();
+            return;
+        }
+
+        int originalMissTime = invoker.autofish$getMissTime();
+
+        try {
+            invoker.autofish$setMissTime(0);
+            invoker.autofish$invokeStartAttack();
+        } finally {
+            invoker.autofish$setMissTime(originalMissTime);
+        }
     }
 }
