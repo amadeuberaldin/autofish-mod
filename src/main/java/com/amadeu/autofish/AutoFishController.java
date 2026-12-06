@@ -21,7 +21,7 @@ public class AutoFishController {
     public static void toggle(Minecraft client) {
         enabled = !enabled;
 
-        if (client.player != null && AutoFishConfig.get().showActionbarMessages) {
+        if (client != null && client.player != null && AutoFishConfig.get().showActionbarMessages) {
             client.player.sendSystemMessage(
                     Component.literal(enabled ? "AutoFish: ON" : "AutoFish: OFF")
             );
