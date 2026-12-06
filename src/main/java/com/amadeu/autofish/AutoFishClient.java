@@ -52,7 +52,7 @@ public class AutoFishClient implements ClientModInitializer {
 
             while (openMenuKey.consumeClick()) {
                 if (client.player != null) {
-                    client.setScreen(new AutoFishConfigScreen(client.screen));
+                    client.setScreenAndShow(new AutoFishConfigScreen(null));
                 }
             }
 

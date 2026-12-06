@@ -118,7 +118,7 @@ public class AutoFishConfigScreen extends Screen {
                     AutoFishConfig.save();
 
                     if (this.minecraft != null) {
-                        this.minecraft.setScreen(parent);
+                        this.minecraft.setScreenAndShow(parent);
                     }
                 }
         ).bounds(centerX - 100, y, 200, 20).build());
@@ -165,7 +165,7 @@ public class AutoFishConfigScreen extends Screen {
         AutoFishConfig.save();
 
         if (this.minecraft != null) {
-            this.minecraft.setScreen(parent);
+            this.minecraft.setScreenAndShow(parent);
         }
     }
 }
