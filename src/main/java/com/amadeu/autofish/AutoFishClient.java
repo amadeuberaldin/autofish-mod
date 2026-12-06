@@ -9,10 +9,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 public class AutoFishClient implements ClientModInitializer {
-    private static final KeyMapping.Category AUTO_FISH_CATEGORY = KeyMapping.Category.register(
-            Identifier.fromNamespaceAndPath("autofish", "main"));
 
-    private static KeyMapping toggleKey;
+    private static final KeyMapping.Category AUTO_FISH_CATEGORY =
+            KeyMapping.Category.register(
+                    Identifier.fromNamespaceAndPath("autofish", "main"));
+
+    private static KeyMapping toggleFishingKey;
+    private static KeyMapping toggleAttackingKey;
     private static KeyMapping toggleHudKey;
     private static KeyMapping toggleMessagesKey;
     private static KeyMapping openMenuKey;
@@ -26,10 +29,16 @@ public class AutoFishClient implements ClientModInitializer {
                 InputConstants.KEY_O,
                 AUTO_FISH_CATEGORY));
 
-        toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+        toggleFishingKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.autofish.toggle",
                 InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_R,
+                InputConstants.KEY_NUMPAD7,
+                AUTO_FISH_CATEGORY));
+
+        toggleAttackingKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.autofish.toggle_attack",
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_NUMPAD8,
                 AUTO_FISH_CATEGORY));
 
         toggleHudKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
@@ -45,8 +54,13 @@ public class AutoFishClient implements ClientModInitializer {
                 AUTO_FISH_CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (toggleKey.consumeClick()) {
-                AutoFishController.toggle(client);
+
+            while (toggleFishingKey.consumeClick()) {
+                AutomationManager.toggleFishing(client);
+            }
+
+            while (toggleAttackingKey.consumeClick()) {
+                AutomationManager.toggleAttacking(client);
             }
 
             while (openMenuKey.consumeClick()) {
@@ -56,27 +70,34 @@ public class AutoFishClient implements ClientModInitializer {
             }
 
             while (toggleHudKey.consumeClick()) {
-                AutoFishConfig.get().showHud = !AutoFishConfig.get().showHud;
+                AutoFishConfig.get().showHud =
+                        !AutoFishConfig.get().showHud;
+
                 AutoFishConfig.save();
 
                 if (client.player != null) {
                     client.player.sendSystemMessage(
-                            Component.literal("AutoFish HUD: " + (AutoFishConfig.get().showHud ? "ON" : "OFF")));
+                            Component.literal("AutoFish HUD: "
+                                    + (AutoFishConfig.get().showHud
+                                    ? "ON" : "OFF")));
                 }
             }
 
             while (toggleMessagesKey.consumeClick()) {
-                AutoFishConfig.get().showActionbarMessages = !AutoFishConfig.get().showActionbarMessages;
+                AutoFishConfig.get().showActionbarMessages =
+                        !AutoFishConfig.get().showActionbarMessages;
+
                 AutoFishConfig.save();
 
                 if (client.player != null) {
                     client.player.sendSystemMessage(
                             Component.literal("AutoFish mensagens: "
-                                    + (AutoFishConfig.get().showActionbarMessages ? "ON" : "OFF")));
+                                    + (AutoFishConfig.get().showActionbarMessages
+                                    ? "ON" : "OFF")));
                 }
             }
 
-            AutoFishController.tick(client);
+            AutomationManager.tick(client);
         });
 
         HudRenderer.register();
