@@ -3,7 +3,8 @@
   "package": "com.amadeu.autofish.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "FishingHookAccessor"
+    "FishingHookAccessor",
+    "MinecraftInvoker"
   ],
   "injectors": {
     "defaultRequire": 1
