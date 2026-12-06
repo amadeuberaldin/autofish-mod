@@ -1,0 +1,8 @@
+{
+    "key.category.autofish.main": "AutoFish",
+    "key.autofish.open_menu": "Open configuration menu",
+    "key.autofish.toggle": "Toggle AutoFish",
+    "key.autofish.toggle_attack": "Toggle AutoAttack",
+    "key.autofish.toggle_hud": "Toggle HUD",
+    "key.autofish.toggle_messages": "Toggle messages"
+}

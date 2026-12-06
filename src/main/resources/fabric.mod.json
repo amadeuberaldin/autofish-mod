@@ -3,7 +3,7 @@
   "id": "autofish",
   "version": "${version}",
   "name": "AutoFish",
-  "description": "Cliente Fabric para pesca automática.",
+  "description": "Mod cliente Fabric para pesca automática e combate automatizado contra mobs.",
   "authors": [
     "Amadeu"
   ],
