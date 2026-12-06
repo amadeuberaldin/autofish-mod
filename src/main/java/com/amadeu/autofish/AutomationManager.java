@@ -1,6 +1,7 @@
 package com.amadeu.autofish;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.ChatScreen;
 
 public final class AutomationManager {
 
@@ -25,10 +26,9 @@ public final class AutomationManager {
             return;
         }
 
-        stopAll(client);
-
         if (!canStart(client)) return;
 
+        stopAll(client);
         AutoFishController.toggle(client);
     }
 
@@ -38,10 +38,9 @@ public final class AutomationManager {
             return;
         }
 
-        stopAll(client);
-
         if (!canStart(client)) return;
 
+        stopAll(client);
         AutoAttackController.start();
     }
 
@@ -53,19 +52,44 @@ public final class AutomationManager {
         AutoAttackController.stop();
     }
 
-    private static boolean canStart(Minecraft client) {
+    private static boolean hasValidSession(Minecraft client) {
         return client != null
                 && client.player != null
                 && client.level != null
                 && client.gameMode != null
                 && client.player.isAlive()
-                && !client.gameMode.isSpectator()
-                && client.gui.screen() == null
-                && client.gui.overlay() == null;
+                && !client.gameMode.isSpectator();
+    }
+
+    private static boolean hasBlockingInterface(Minecraft client) {
+        if (client.gui.overlay() != null) {
+            return true;
+        }
+
+        var screen = client.gui.screen();
+
+        return screen != null
+                && screen.getClass() != ChatScreen.class;
+    }
+
+    private static boolean canStart(Minecraft client) {
+        return hasValidSession(client)
+                && !hasBlockingInterface(client);
     }
 
     public static void tick(Minecraft client) {
-        switch (getActiveMode()) {
+        AutomationMode mode = getActiveMode();
+
+        if (mode == AutomationMode.NONE) return;
+
+        if (!hasValidSession(client)) {
+            stopAll(client);
+            return;
+        }
+
+        if (hasBlockingInterface(client)) return;
+
+        switch (mode) {
             case FISHING -> AutoFishController.tick(client);
             case ATTACKING -> AutoAttackController.tick(client);
             case NONE -> {

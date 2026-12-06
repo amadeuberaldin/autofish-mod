@@ -80,20 +80,8 @@ public final class AutoAttackController {
                 || client.player == null
                 || client.level == null
                 || client.gameMode == null) {
-            stop();
             return;
         }
-
-        if (!client.player.isAlive()) {
-            stop();
-            return;
-        }
-
-        if (client.gui.screen() != null) return;
-
-        if (client.gui.overlay() != null) return;
-
-        if (client.gameMode.isSpectator()) return;
 
         if (!hasValidWeapon(client)) return;
 
