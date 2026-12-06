@@ -3,7 +3,7 @@
   "id": "autofish",
   "version": "${version}",
   "name": "AutoFish",
-  "description": "Cliente Fabric para pesca automática.",
+  "description": "Mod cliente Fabric para pesca automática e combate automatizado contra mobs.",
   "authors": [
     "Amadeu"
   ],
@@ -19,8 +19,8 @@
     "autofish.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.19.0",
-    "minecraft": "~26.1.1",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
     "java": ">=25",
     "fabric-api": "*"
   }

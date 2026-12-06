@@ -1,0 +1,8 @@
+{
+    "key.category.autofish.main": "AutoFish",
+    "key.autofish.open_menu": "Abrir menu de configurações",
+    "key.autofish.toggle": "Ativar/desativar pesca automática",
+    "key.autofish.toggle_attack": "Ativar/desativar ataque automático",
+    "key.autofish.toggle_hud": "Exibir/ocultar HUD",
+    "key.autofish.toggle_messages": "Ativar/desativar mensagens"
+}

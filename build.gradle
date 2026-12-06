@@ -18,15 +18,16 @@ dependencies {
 
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    implementation "net.fabricmc.fabric-api:fabric-key-mapping-api-v1:2.0.5+1d12dba080"
 
 }
 
+def modVersionForResources = project.version.toString()
+
 processResources {
-    inputs.property "version", project.version
+    inputs.property "version", modVersionForResources
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand "version": modVersionForResources
     }
 }
 
